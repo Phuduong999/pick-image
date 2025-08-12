@@ -1,0 +1,37 @@
+{
+  "name": "quick-image-saver",
+  "version": "1.0.0",
+  "description": "Quick Image 700x700 Saver - Manifest V3 Chrome Extension",
+  "scripts": {
+    "dev": "node scripts/dev-run.js",
+    "build": "vite build && node scripts/generate-manifest.js",
+    "zip": "npm run build && cd dist && zip -r ../extension.zip .",
+    "lint": "eslint src --ext .ts,.tsx",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,html}\""
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.246",
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "chokidar": "^3.5.0",
+    "esbuild": "^0.19.0",
+    "eslint": "^8.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0",
+    "vite": "^5.0.0",
+    "ws": "^8.0.0"
+  },
+  "dependencies": {
+    "@mantine/core": "^8.2.4",
+    "@mantine/hooks": "^8.2.4",
+    "@mantine/modals": "^8.2.4",
+    "@mantine/notifications": "^8.2.4",
+    "@tabler/icons-react": "^3.34.1",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  }
+}
