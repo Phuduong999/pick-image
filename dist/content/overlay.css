@@ -1,21 +1,21 @@
-/* Image picker overlay styles */
+/* Image picker overlay styles (Mantine-like tokens) */
 .quick-image-picker-overlay {
   position: absolute;
   pointer-events: none;
-  border: 3px solid #ff4444;
-  background: rgba(255, 68, 68, 0.1);
+  border: 2px solid #5c7cfa; /* indigo-6 */
+  background: rgba(92, 124, 250, 0.08); /* subtle primary */
   z-index: 2147483647;
   box-sizing: border-box;
-  transition: all 0.2s ease;
-  border-radius: 4px;
-  box-shadow: 0 0 10px rgba(255, 68, 68, 0.3);
+  transition: box-shadow 120ms ease, transform 120ms ease, border-color 120ms ease, background-color 120ms ease;
+  border-radius: 8px; /* md */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* shadow-sm */
 }
 
-/* Selected image gets yellow border */
+/* Selected image gets yellow border (Mantine yellow) */
 .quick-image-picker-overlay.selected {
-  border-color: #ffd700 !important;
-  background: rgba(255, 215, 0, 0.15) !important;
-  box-shadow: 0 0 15px rgba(255, 215, 0, 0.5) !important;
+  border-color: #fcc419 !important; /* yellow-5 */
+  background: rgba(252, 196, 25, 0.15) !important;
+  box-shadow: 0 6px 18px rgba(252, 196, 25, 0.35) !important;
   animation: selectedPulse 0.6s ease-out;
 }
 
@@ -105,18 +105,18 @@
 
 /* Highlighting for different image types */
 .quick-image-picker-overlay[data-image-type="img"] {
-  border-color: #4CAF50;
-  background: rgba(76, 175, 80, 0.1);
+  border-color: #12b886; /* teal-6 */
+  background: rgba(18, 184, 134, 0.10);
 }
 
 .quick-image-picker-overlay[data-image-type="background"] {
-  border-color: #2196F3;
-  background: rgba(33, 150, 243, 0.1);
+  border-color: #228be6; /* blue-6 */
+  background: rgba(34, 139, 230, 0.10);
 }
 
 .quick-image-picker-overlay[data-image-type="canvas"] {
-  border-color: #FF9800;
-  background: rgba(255, 152, 0, 0.1);
+  border-color: #fd7e14; /* orange-6 */
+  background: rgba(253, 126, 20, 0.10);
 }
 
 /* Status indicator for extension state */

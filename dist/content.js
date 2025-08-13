@@ -2435,7 +2435,7 @@
           var HostPortal = 4;
           var HostComponent = 5;
           var HostText = 6;
-          var Fragment = 7;
+          var Fragment2 = 7;
           var Mode = 8;
           var ContextConsumer = 9;
           var ContextProvider = 10;
@@ -3591,7 +3591,7 @@
                 return "DehydratedFragment";
               case ForwardRef:
                 return getWrappedName$1(type, type.render, "ForwardRef");
-              case Fragment:
+              case Fragment2:
                 return "Fragment";
               case HostComponent:
                 return type;
@@ -11992,7 +11992,7 @@
               }
             }
             function updateFragment2(returnFiber, current2, fragment, lanes, key) {
-              if (current2 === null || current2.tag !== Fragment) {
+              if (current2 === null || current2.tag !== Fragment2) {
                 var created = createFiberFromFragment(fragment, returnFiber.mode, lanes, key);
                 created.return = returnFiber;
                 return created;
@@ -12395,7 +12395,7 @@
                 if (child.key === key) {
                   var elementType = element.type;
                   if (elementType === REACT_FRAGMENT_TYPE) {
-                    if (child.tag === Fragment) {
+                    if (child.tag === Fragment2) {
                       deleteRemainingChildren(returnFiber, child.sibling);
                       var existing = useFiber(child, element.props.children);
                       existing.return = returnFiber;
@@ -17872,7 +17872,7 @@
                 var _resolvedProps2 = workInProgress2.elementType === type ? _unresolvedProps2 : resolveDefaultProps(type, _unresolvedProps2);
                 return updateForwardRef(current2, workInProgress2, type, _resolvedProps2, renderLanes2);
               }
-              case Fragment:
+              case Fragment2:
                 return updateFragment(current2, workInProgress2, renderLanes2);
               case Mode:
                 return updateMode(current2, workInProgress2, renderLanes2);
@@ -18145,7 +18145,7 @@
               case SimpleMemoComponent:
               case FunctionComponent:
               case ForwardRef:
-              case Fragment:
+              case Fragment2:
               case Mode:
               case Profiler:
               case ContextConsumer:
@@ -22404,7 +22404,7 @@
             return fiber;
           }
           function createFiberFromFragment(elements, mode, lanes, key) {
-            var fiber = createFiber(Fragment, elements, key, mode);
+            var fiber = createFiber(Fragment2, elements, key, mode);
             fiber.lanes = lanes;
             return fiber;
           }
@@ -24579,6 +24579,7 @@
   }
   function NotificationsRoot() {
     const [toasts, setToasts] = (0, import_react.useState)([]);
+    const [batchCount, setBatchCount] = (0, import_react.useState)(null);
     (0, import_react.useEffect)(() => {
       enqueueToast = (t) => {
         const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
@@ -24589,22 +24590,48 @@
       };
     }, []);
     const remove = (id) => setToasts((prev) => prev.filter((x) => x.id !== id));
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-      "div",
-      {
-        style: {
-          position: "fixed",
-          top: 12,
-          right: 12,
-          display: "flex",
-          flexDirection: "column",
-          gap: 8,
-          zIndex: 2147483647,
-          pointerEvents: "none"
-        },
-        children: toasts.map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { pointerEvents: "auto" }, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToastItem, { toast: t, onClose: remove }) }, t.id))
-      }
-    );
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        "div",
+        {
+          style: {
+            position: "fixed",
+            top: 12,
+            right: 12,
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+            zIndex: 2147483647,
+            pointerEvents: "none"
+          },
+          children: toasts.map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { pointerEvents: "auto" }, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToastItem, { toast: t, onClose: remove }) }, t.id))
+        }
+      ),
+      batchCount !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+        "div",
+        {
+          style: {
+            position: "fixed",
+            top: 12,
+            left: 12,
+            zIndex: 2147483647,
+            pointerEvents: "none",
+            background: "rgba(231, 245, 255, 0.85)",
+            color: "#1c7ed6",
+            border: "1px solid #a5d8ff",
+            borderRadius: 8,
+            boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+            padding: "8px 12px",
+            fontWeight: 700,
+            fontSize: 14
+          },
+          children: [
+            "Saved: ",
+            batchCount
+          ]
+        }
+      )
+    ] });
   }
   function ensureContentUI() {
     if (rootMounted)
@@ -24615,6 +24642,9 @@
       const mountEl = document.createElement("div");
       shadow.appendChild(mountEl);
       const root = import_client.default.createRoot(mountEl);
+      window.addEventListener("qis-batch", (e) => {
+        const value = e?.detail?.value;
+      });
       root.render(
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.default.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotificationsRoot, {}) })
       );

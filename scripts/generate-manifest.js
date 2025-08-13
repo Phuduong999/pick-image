@@ -35,6 +35,8 @@ const manifest = {
   "commands": {
     "pick_image": {
       "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "windows": "Ctrl+Shift+Y",
         "mac": "Command+Shift+Y"
       },
       "description": "Pick image on page"
@@ -46,7 +48,7 @@ const manifest = {
   },
   "web_accessible_resources": [{
     "resources": ["content.js", "content/overlay.css", "image.js"],
-    "matches": ["<all_urls>"]
+    "matches": ["\u003call_urls\u003e"]
   }]
 };
 

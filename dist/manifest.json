@@ -22,6 +22,8 @@
   "commands": {
     "pick_image": {
       "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "windows": "Ctrl+Shift+Y",
         "mac": "Command+Shift+Y"
       },
       "description": "Pick image on page"
